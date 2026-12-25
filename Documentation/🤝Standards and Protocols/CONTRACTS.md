@@ -104,7 +104,7 @@ KOMAND never acts on a retained publish (`AUDIO.komand/src/mqtt.rs:10`). The dev
 Files: `Generator.cad.json`, `Generator.dxf`, `Generator.json`, `Generator.probe.json`, `Generator_N.json`.
 
 - `Generator.json`: an OCA-style tree (`OcaBin`, `OcaBlock`, fields). The orchestrator stamps it once per device.
-- `Generator_N.json`: the block that repeats for a bank (`instruments/repeat.rs:20`).
+- `Generator_N.json`: the block that repeats for a bank (`ORCHESTRATOR.hunter.VISA/src/instruments/repeat.rs:34`).
 - `.cad.json`, `.probe.json`, `.dxf`: the drawing, its probe points and the DXF export.
 - Commands that the panel files name: `Clear_Text`, `Do_Cls`, `Do_System_Beeper`, `Do_System_Local`, `Do_System_Remote`, `Get_Am_Depth`, `Get_Apply_String`, `Get_Calibration_Count`, `Get_Error_Queue`, `Get_Output_Load`, `Get_Output_Sync`, `Get_Sweep_Config`, `Get_System_Beeper_State`, `Get_System_Version`, `Get_Tst`, `Get_Voltage_Unit`, `Read_IDN`, `Reset_Device`, `Set_Am_Source`, `Set_Am_State`, `Set_Amplitude`, `Set_Burst_Internal_Period`, `Set_Burst_Mode`, `Set_Burst_Ncycles`, `Set_Burst_Phase`, `Set_Burst_State`, `Set_Fm_Deviation`, `Set_Fm_Internal_Frequency`, `Set_Fm_Source`, `Set_Fm_State`, `Set_Frequency`, `Set_Frequency_Start`, `Set_Frequency_Stop`, `Set_Function_Pulse_Dcycle`, `Set_Function_Ramp_Symmetry`, `Set_Function_Shape`, `Set_Function_Square_Dcycle`, `Set_Offset`, `Set_Output_Load`, `Set_Output_Polarity`, `Set_Output_State`, `Set_Sweep_Spacing`, `Set_Sweep_State`, `Set_Sweep_Time`, `Set_System_Beeper_State`, `Set_Voltage_Unit`, `Setup_Pulse_Width`, `Sync_OFF`, `Sync_ON`, `Trigger_Immediate`, `burst_settings`, `generator_settings`, `modulation_settings`, `shape_settings`.
 
@@ -121,3 +121,88 @@ The panels and tables come from the BIM part (ROAD-3565). `generate_panels.py --
 - SCPI-99: header paths, short forms and the `;` path rule (`_komand/scpi_paths.py`).
 - IEEE 488.2: common commands such as `*IDN?`; `*IDN?` goes last in a stacked message.
 - VISA resource strings for LAN, GPIB, USB and serial.
+
+## Model folders
+
+A model is a folder that holds `<Model>.gui`. This family has 24. Every folder has `<Model>.gui` and `<Model>.api.json`; the table lists the other files.
+
+| Model | Other files |
+|---|---|
+| `33210A` | `33210A.komand`, `33210A.qualified.json`, `33210A.scpi.json`, `SOURCES.md`, `commands_tree.md` |
+| `33220A` | `33220A.komand`, `33220A.scpi.json`, `SOURCES.md`, `commands_tree.md` |
+
+`<Model>.scpi.json` is the SCPI tree of the model (`_komand/schemas/scpi.schema.json`, checked by `_komand/scpi_paths.py`). Keys used here: `manual`, `model`, `optional`, `roots`, `unresolved`.
+
+## Argument and reply vocabulary of the command tables
+
+- `arg` / `args` keys: `before`, `default`, `kind`, `limits`, `limits_depend_on`, `max`, `min`, `parameters`, `unit`, `values`.
+- argument `kind` values: `bool`, `enum`, `integer`, `multi`, `numeric`, `string`, `unknown`.
+- `returns` keys: `count`, `fields`, `separator`, `type`, `unit`, `values`; `returns.type` values: `AARD`, `BOOL`, `CRD`, `ERROR`, `NR1`, `NR3`.
+- `utopia` marks (the `UTOPIA` stacked read, `_komand/generate_device_apis.py:450`): none.
+
+## Panel field contract
+
+Keys and values that the files in `gui/` carry, with the line of the first use in that file. The reader column names one place in the code that uses the key.
+
+### `gui/Generator.cad.json` (556 lines)
+
+- Widget `type`: `OcaBin` :3, `OcaTable` :12.
+- Bus topics: `APK.audio/Gui/CaptureDrawing/Generator/groups` :198 (and 4 more under `APK.audio/Gui/CaptureDrawing/Generator/`); `APK.audio/System/CapturePoints/Generator/<serial>/<terminal>` :184 (and 10 more under `APK.audio/System/CapturePoints/Generator/`).
+
+### `gui/Generator.json` (5976 lines)
+
+- Widget `type`: `OcaBin` :3, `OcaBlock` :15, `SelectorSwitch` :112, `_ClockSync` :1026, `_GuiActuator` :1597, `_GuiButtonToggle` :475, `_GuiButtonToggler` :475, `_GuiFaderHorizontal` :437, `_GuiKnob` :451, `_Horizontal_with_dial_Value` :388, `_TextInput` :5834, `_TrapezoidButton` :43, `_Value` :187.
+- `komand_type`: `do` :17, `nab` :85, `set` :86.
+- `sub_path`: `Generator` :87.
+- `command`: `Clear_Text` :5712, `Do_Cls` :5603, `Do_System_Beeper` :5082, `Do_System_Local` :5551, `Do_System_Remote` :5499, `Get_Am_Depth` :3343, `Get_Apply_String` :1852, `Get_Calibration_Count` :5291, `Get_Error_Queue` :2966, `Get_Output_Load` :5343, `Get_Output_Sync` :2914, `Get_Sweep_Config` :3291, `Get_System_Beeper_State` :5238, `Get_System_Version` :5186, `Get_Tst` :5134, `Get_Voltage_Unit` :5395, `Read_IDN` :5707, `Reset_Device` :5764, `Set_Am_Source` :3727, `Set_Am_State` :3063, `Set_Amplitude` :1135, `Set_Burst_Internal_Period` :4468, `Set_Burst_Mode` :4249, `Set_Burst_Ncycles` :4296, `Set_Burst_Phase` :4382, `Set_Burst_State` :4143, `Set_Fm_Deviation` :3896, `Set_Fm_Internal_Frequency` :3982, `Set_Fm_Source` :3849, `Set_Fm_State` :3132, `Set_Frequency` :424, `Set_Frequency_Start` :4868, `Set_Frequency_Stop` :4955, `Set_Function_Pulse_Dcycle` :2199, `Set_Function_Ramp_Symmetry` :2027, `Set_Function_Shape` :162, `Set_Function_Square_Dcycle` :2113, `Set_Offset` :1924, `Set_Output_Load` :2446, `Set_Output_Polarity` :2684, `Set_Output_State` :88, `Set_Sweep_Spacing` :4735, `Set_Sweep_State` :4629, `Set_Sweep_Time` :4782, `Set_System_Beeper_State` :5961, `Set_Voltage_Unit` :2578, `Setup_Pulse_Width` :2285, `Sync_OFF` :1648, `Sync_ON` :1596, `Trigger_Immediate` :1747, `burst_settings` :3239, `generator_settings` :91, `modulation_settings` :3066, `shape_settings` :283.
+- `readback`: `Get_Sweep_Config` :3291, `Get_System_Beeper_State` :5238, `burst_settings` :3239, `generator_settings` :91, `modulation_settings` :3066, `shape_settings` :283.
+- `input_name`: `amp` :277, `freq` :243, `offset` :326, `ohms` :2447, `shape` :147, `state` :89, `unit` :247, `value` :73, `width_sec` :2286.
+- `converter`: `bool_to_int` :90, `khz_to_hz` :426.
+- Listen names: `Get_Sweep_Config/spacing` :4743, `Get_Sweep_Config/start` :4916, `Get_Sweep_Config/state` :4637, `Get_Sweep_Config/stop` :5003, `Get_Sweep_Config/time` :4829, `Get_System_Beeper_State` :5238, `burst_settings/mode` :4257, `burst_settings/ncycles` :4343, `burst_settings/period` :4515, `burst_settings/phase` :4429, `burst_settings/state` :4151, `generator_settings/amplitude` :277, `generator_settings/frequency` :243, `generator_settings/function` :167, `generator_settings/offset` :326, `generator_settings/output` :93, `modulation_settings/am_depth` :3550, `modulation_settings/am_source` :3521, `modulation_settings/am_state` :3068, `modulation_settings/fm_deviation` :3609, `modulation_settings/fm_rate` :4029, `modulation_settings/fm_source` :3857, `modulation_settings/fm_state` :3137, `shape_settings/output_load` :2454, `shape_settings/output_polarity` :2692, `shape_settings/pulse_dcycle` :2246, `shape_settings/pulse_width` :2332, `shape_settings/ramp_symmetry` :2074, `shape_settings/square_dcycle` :2160, `shape_settings/voltage_unit` :283.
+
+### `gui/Generator.probe.json` (260 lines)
+
+- Widget `type`: `OcaBin` :3, `OcaBlock` :12, `OcaTable` :36, `_GuiSweepStatus` :22.
+- HTTP endpoints: `/api/discovery/sweep` :27, `/api/poke` :62.
+- Bus topics: `APK.audio/Gui/CapturePoints/Generator` :40; `APK.audio/System/CapturePoints/Generator/<serial>/<terminal>` :84 (and 9 more under `APK.audio/System/CapturePoints/Generator/`); `APK.audio/System/CapturePoints/Poke` :63; `APK.audio/System/CapturePoints/Sweep` :26.
+
+### `gui/Generator_N.json` (615 lines)
+
+- Widget `type`: `OcaBin` :3, `OcaBlock` :15, `_GuiActuator` :327, `_GuiButtonToggle` :29, `_GuiFaderHorizontal` :193, `_GuiKnob` :207, `_GuiLinkGang` :591, `_Horizontal_with_dial_Value` :153, `_TrapezoidButton` :394.
+- `komand_type`: `nab` :142, `set` :143.
+- `sub_path`: `Generator` :2.
+- `command`: `Set_Amplitude` :319, `Set_Frequency` :232, `Set_Output_State` :145, `generator_settings` :148.
+- `readback`: `generator_settings` :148.
+- `input_name`: `amp` :314, `freq` :227, `state` :146.
+- `converter`: `bool_to_int` :147, `khz_to_hz` :234.
+- Listen names: `generator_settings/amplitude` :324, `generator_settings/frequency` :237, `generator_settings/output` :150.
+- Placeholders: `${model}` :17, `${resource}` :17.
+
+| Key | First use | A reader |
+|---|---|---|
+| `command` | `gui/Generator.json:88` | `AUDIO.komand/src/models.rs:31` |
+| `converter` | `gui/Generator.json:90` | `AUDIO.komand/src/models.rs:35` |
+| `enable` | `gui/Generator.json:85` | `AUDIO.komand/src/models.rs:25` |
+| `endpoint` | `gui/Generator.probe.json:27` | `WEB.Frontend-Assets/SRC/FrontEnd/libControl/special/SweepStatus/SweepStatus.jsx:44` |
+| `input_name` | `gui/Generator.json:89` | `AUDIO.komand/src/models.rs:33` |
+| `komand_domain` | `gui/Generator.json:471` | `ORCHESTRATOR.hunter.VISA/src/instruments/panel_template/domains.rs:20` |
+| `komand_domain_from` | `gui/Generator.json:282` | `WEB.Frontend-Assets/SRC/FrontEnd/frameLayout/FieldComponent.jsx:222` |
+| `komand_handler` | `gui/Generator.json:84` | `WEB.Frontend-Assets/SRC/FrontEnd/comMQTT/MqttProvider.jsx:82` |
+| `komand_listen` | `gui/Generator.json:93` | `ORCHESTRATOR.hunter.VISA/src/instruments/panel_template/bind_readout.rs:57` |
+| `komand_nab_on_load` | `gui/Generator.json:1803` | `WEB.Frontend-Assets/SRC/FrontEnd/comMQTT/useMqttState.jsx:112` |
+| `komand_readout` | `gui/Generator.json:5842` | `WEB.Frontend-Assets/SRC/FrontEnd/comMQTT/useMqttState.jsx:144` |
+| `komand_seed` | `gui/Generator.json:1043` | `WEB.Frontend-Assets/SRC/FrontEnd/comMQTT/useMqttState.jsx:146` |
+| `komand_type` | `gui/Generator.json:86` | `AUDIO.komand/src/models.rs:27` |
+| `komand_visible_when` | `gui/Generator.json:1574` | `WEB.Frontend-Assets/SRC/FrontEnd/frameLayout/FieldComponent.jsx:249` |
+| `poke` | `gui/Generator.probe.json:61` | `WEB.Frontend-Assets/SRC/FrontEnd/libControl/text/OcaTable/OcaTable.jsx:168` |
+| `readback` | `gui/Generator.json:91` | `AUDIO.komand/src/models.rs:50` |
+| `refresh` | `gui/Generator.cad.json:188` | `WEB.Frontend-Assets/SRC/FrontEnd/libControl/text/OcaTable/OcaTable.jsx:196` |
+| `source` | `gui/Generator.cad.json:189` | `WEB.Frontend-Assets/SRC/FrontEnd/libControl/text/OcaTable/OcaSchematicRail.jsx:36` |
+| `stream` | `gui/Generator.probe.json:63` | `WEB.Frontend-Assets/SRC/FrontEnd/libControl/text/OcaTable/OcaTable.jsx:409` |
+| `sub_path` | `gui/Generator.json:87` | `AUDIO.komand/src/models.rs:29` |
+
+KOMAND converters are `mhz_to_hz`, `hz_to_mhz`, `khz_to_hz`, `hz_to_khz`, `v_to_mv`, `mv_to_v`, `bool_on_off`, `bool_to_int`, `bool_off_on`, `bool_1_0` (`AUDIO.komand/src/converters.rs`, `converter_power` and `apply_converter`).
+
+## Audit coverage
+
+Read (2026-12-24): `thing.json`, this page, and the parent library's Python tools, Rust crate and schemas. The 2 command table(s), the files in `gui/` and the `.scpi.json` files were analysed by script (keys, counts, values, line numbers), not read line by line; samples were read by eye. `<Model>.gui` and `api.json` files: counts and keys by script, a sample read. Not read: `README.md` (generated), `commands_tree.md`, most `SOURCES.md`, `.dxf` drawings and any spreadsheet.
