@@ -32,7 +32,7 @@ The node image and the OS API image hold a copy of the library. A change shows o
 5. Set the amplitude and the offset.
 6. Check the OUTPUT LOAD setting before you read the amplitude.
 
-> **CAUTION:** Check what is connected to the output before you switch it on.
+> **CAUTION:** Check the load on the output before you switch the output on.
 
 7. Push OUTPUT to switch the output on.
 8. Push READ SETTINGS to read the state back from the generator.
